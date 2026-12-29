@@ -63,10 +63,11 @@ export class Tuple<Items extends ReadonlyArray<unknown> = []> extends Array<
     ...items: AdditionalItems
   ): Tuple<[...AdditionalItems, ...Items]>
   prepend(...arr: any[]) {
-    if (arr.length === 1 && Array.isArray(arr[0])) {
-      return new Tuple(...arr[0].concat(this))
-    }
-    return new Tuple(...arr.concat(this))
+    // A single numeric argument to the Array constructor sets its length.
+    const result = new Tuple<any[]>()
+    const items = arr.length === 1 && Array.isArray(arr[0]) ? arr[0] : arr
+    result.push(...items, ...this)
+    return result
   }
 }
 
